@@ -1,0 +1,30 @@
+{
+  "surface_id": "security.identity",
+  "schema": {
+    "version": "soc-mesh.security.v0.1",
+    "names": ["identity_pressure", "privilege_gradient"],
+    "units": ["normalized", "normalized"]
+  },
+  "cadence": 60000000000,
+  "samples": [
+    {
+      "time": "2026-01-01T00:00:00Z",
+      "values": [0.12, 0.30],
+      "mask": [true, true]
+    },
+    {
+      "time": "2026-01-01T00:01:00Z",
+      "values": [0.22, 0.37],
+      "mask": [true, true]
+    },
+    {
+      "time": "2026-01-01T00:02:00Z",
+      "values": [0.35, 0.48],
+      "mask": [true, true]
+    }
+  ],
+  "observer_frame": "synthetic.soc_mesh.identity_compromise",
+  "source": "synthetic-generator",
+  "domain": "security",
+  "missingness_policy": "mask=false means missing, not zero"
+}

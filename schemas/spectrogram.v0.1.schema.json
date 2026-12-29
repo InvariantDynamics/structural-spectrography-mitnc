@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/InvariantDynamics/structural-spectrography/schemas/spectrogram.v0.1.schema.json",
+  "title": "Structural Spectrography Spectrogram v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "surface_id",
+    "feature_schema_version",
+    "feature_name",
+    "transform_version",
+    "cadence",
+    "window_size",
+    "hop_size",
+    "window",
+    "remove_mean",
+    "frequencies",
+    "frames",
+    "observer_frame"
+  ],
+  "properties": {
+    "surface_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transform_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cadence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Fixed sample cadence as a Go duration in nanoseconds for the v0.1 SOC Mesh artifact."
+    },
+    "cadence_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Optional unit-explicit sample cadence in seconds."
+    },
+    "window_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "hop_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "window": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remove_mean": {
+      "type": "boolean"
+    },
+    "frequencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/spectral_frame"
+      }
+    },
+    "observer_frame": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explicit observer frame identifier; part of the measurement context."
+    },
+    "normalization": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional power normalization description."
+    }
+  },
+  "$defs": {
+    "spectral_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "power"],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "power": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

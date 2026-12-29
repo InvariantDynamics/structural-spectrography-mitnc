@@ -1,0 +1,20 @@
+{
+  "surface_id": "security.identity",
+  "feature_schema_version": "soc-mesh.security.v0.1",
+  "feature_name": "identity_pressure",
+  "transform_version": "stft.v0.1.synthetic",
+  "cadence": 60000000000,
+  "window_size": 3,
+  "hop_size": 1,
+  "window": "hann",
+  "remove_mean": true,
+  "frequencies": [0.0, 0.0083333333, 0.0166666667],
+  "frames": [
+    {
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-01T00:02:00Z",
+      "power": [0.0, 0.018]
+    }
+  ],
+  "observer_frame": "synthetic.soc_mesh.identity_compromise"
+}

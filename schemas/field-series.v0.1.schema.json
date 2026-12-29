@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/InvariantDynamics/structural-spectrography/schemas/field-series.v0.1.schema.json",
+  "title": "Structural Spectrography Field Series v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "surface_id",
+    "schema",
+    "cadence",
+    "samples",
+    "observer_frame",
+    "source",
+    "domain"
+  ],
+  "properties": {
+    "surface_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Named structural surface being sampled, such as security, topology, or activation_geometry."
+    },
+    "schema": {
+      "$ref": "#/$defs/feature_schema"
+    },
+    "cadence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Fixed sample cadence as a Go duration in nanoseconds for the v0.1 SOC Mesh artifact."
+    },
+    "cadence_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Optional unit-explicit sample cadence in seconds."
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scalar_sample"
+      }
+    },
+    "observer_frame": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explicit observer frame identifier; part of the measurement context."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Originating source system or synthetic generator (distinct from domain)."
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Subject domain of the structural surface (distinct from source)."
+    },
+    "missingness_policy": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional human-readable declaration of mask semantics."
+    }
+  },
+  "$defs": {
+    "feature_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "names"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "scalar_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "values", "mask"],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "mask": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Required observed-value mask aligned with values and schema.names. false means missing, not zero.",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

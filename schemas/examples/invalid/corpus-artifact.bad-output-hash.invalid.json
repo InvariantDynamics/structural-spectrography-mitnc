@@ -1,0 +1,96 @@
+{
+  "version": "structural-spectrography.corpus.v0.1",
+  "scenario": "identity-compromise.synthetic-minimal",
+  "seed": "structural-spectrography-example-seed-v0.1",
+  "feature_name": "identity_pressure",
+  "sequence": {
+    "surface_id": "security.identity",
+    "schema": {
+      "version": "soc-mesh.security.v0.1",
+      "names": ["identity_pressure"]
+    },
+    "cadence": 60000000000,
+    "samples": [
+      {
+        "time": "2026-01-01T00:00:00Z",
+        "values": [0.12],
+        "mask": [true]
+      }
+    ],
+    "observer_frame": "synthetic.soc_mesh.identity_compromise",
+    "source": "synthetic-generator",
+    "domain": "security"
+  },
+  "spectrogram": {
+    "surface_id": "security.identity",
+    "feature_schema_version": "soc-mesh.security.v0.1",
+    "feature_name": "identity_pressure",
+    "transform_version": "stft.v0.1.synthetic",
+    "cadence": 60000000000,
+    "window_size": 1,
+    "hop_size": 1,
+    "window": "hann",
+    "remove_mean": true,
+    "frequencies": [0.0],
+    "frames": [
+      {
+        "start": "2026-01-01T00:00:00Z",
+        "end": "2026-01-01T00:00:00Z",
+        "power": [0.0]
+      }
+    ],
+    "observer_frame": "synthetic.soc_mesh.identity_compromise"
+  },
+  "features": {
+    "surface_id": "security.identity",
+    "feature_name": "identity_pressure",
+    "transform_version": "stft.v0.1.synthetic",
+    "frame_count": 1,
+    "bin_count": 1,
+    "total_energy": 0.0,
+    "spectral_centroid": 0.0,
+    "spectral_spread": 0.0,
+    "spectral_entropy": 0.0,
+    "peak_frequency": 0.0,
+    "peak_power": 0.0,
+    "observer_frame": "synthetic.soc_mesh.identity_compromise"
+  },
+  "control_report": {
+    "signal": {
+      "surface_id": "security.identity",
+      "feature_name": "identity_pressure",
+      "transform_version": "stft.v0.1.synthetic",
+      "frame_count": 1,
+      "bin_count": 1,
+      "total_energy": 0.0,
+      "spectral_centroid": 0.0,
+      "spectral_spread": 0.0,
+      "spectral_entropy": 0.0,
+      "peak_frequency": 0.0,
+      "peak_power": 0.0,
+      "observer_frame": "synthetic.soc_mesh.identity_compromise"
+    },
+    "controls": [
+      {
+        "name": "null.synthetic.v0.1",
+        "distance": 0.0,
+        "features": {
+          "surface_id": "security.identity",
+          "feature_name": "identity_pressure",
+          "transform_version": "stft.v0.1.synthetic",
+          "frame_count": 1,
+          "bin_count": 1,
+          "total_energy": 0.0,
+          "spectral_centroid": 0.0,
+          "spectral_spread": 0.0,
+          "spectral_entropy": 0.0,
+          "peak_frequency": 0.0,
+          "peak_power": 0.0,
+          "observer_frame": "synthetic.soc_mesh.identity_compromise"
+        }
+      }
+    ],
+    "min_distance": 0.0
+  },
+  "output_hash": "not-a-sha256"
+}

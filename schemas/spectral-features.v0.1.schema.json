@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/InvariantDynamics/structural-spectrography/schemas/spectral-features.v0.1.schema.json",
+  "title": "Structural Spectrography Spectral Features v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "surface_id",
+    "feature_name",
+    "transform_version",
+    "frame_count",
+    "bin_count",
+    "total_energy",
+    "spectral_centroid",
+    "spectral_spread",
+    "spectral_entropy",
+    "peak_frequency",
+    "peak_power",
+    "observer_frame"
+  ],
+  "properties": {
+    "surface_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transform_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bin_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total_energy": {
+      "type": "number",
+      "minimum": 0
+    },
+    "spectral_centroid": {
+      "type": "number",
+      "minimum": 0
+    },
+    "spectral_spread": {
+      "type": "number",
+      "minimum": 0
+    },
+    "spectral_entropy": {
+      "type": "number",
+      "minimum": 0
+    },
+    "peak_frequency": {
+      "type": "number",
+      "minimum": 0
+    },
+    "peak_power": {
+      "type": "number",
+      "minimum": 0
+    },
+    "observer_frame": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Explicit observer frame identifier; part of the measurement context."
+    }
+  }
+}

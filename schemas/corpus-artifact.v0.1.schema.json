@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/InvariantDynamics/structural-spectrography/schemas/corpus-artifact.v0.1.schema.json",
+  "title": "Structural Spectrography Corpus Artifact v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "scenario",
+    "seed",
+    "feature_name",
+    "sequence",
+    "spectrogram",
+    "features",
+    "control_report",
+    "output_hash"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "$ref": "field-series.v0.1.schema.json"
+    },
+    "spectrogram": {
+      "$ref": "spectrogram.v0.1.schema.json"
+    },
+    "features": {
+      "$ref": "spectral-features.v0.1.schema.json"
+    },
+    "control_report": {
+      "$ref": "control-report.v0.1.schema.json"
+    },
+    "missing_bands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/missing_band_report"
+      }
+    },
+    "output_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "missing_band_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feature_name", "missing_samples", "reason"],
+      "properties": {
+        "feature_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missing_samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

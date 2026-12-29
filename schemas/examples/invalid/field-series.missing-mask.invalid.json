@@ -1,0 +1,18 @@
+{
+  "surface_id": "security.identity",
+  "schema": {
+    "version": "soc-mesh.security.v0.1",
+    "names": ["identity_pressure", "privilege_gradient"],
+    "units": ["normalized", "normalized"]
+  },
+  "cadence": 60000000000,
+  "samples": [
+    {
+      "time": "2026-01-01T00:00:00Z",
+      "values": [0.12, 0.30]
+    }
+  ],
+  "observer_frame": "synthetic.soc_mesh.identity_compromise",
+  "source": "synthetic-generator",
+  "domain": "security"
+}

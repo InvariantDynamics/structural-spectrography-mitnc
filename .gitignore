@@ -1,0 +1,13 @@
+# Local and generated artifacts
+.DS_Store
+.sisyphus/
+tmp/
+dist/
+generated/
+*.log
+
+# Large/raw research payloads stay outside Git unless explicitly reviewed.
+artifacts/raw/
+artifacts/private/
+data/raw/
+data/private/

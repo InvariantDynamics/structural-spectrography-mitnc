@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/InvariantDynamics/structural-spectrography/schemas/control-report.v0.1.schema.json",
+  "title": "Structural Spectrography Control Report v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["signal", "controls", "min_distance"],
+  "properties": {
+    "signal": {
+      "$ref": "spectral-features.v0.1.schema.json"
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/control_result"
+      }
+    },
+    "min_distance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "control_family": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional control family label."
+    }
+  },
+  "$defs": {
+    "control_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "distance", "features"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "features": {
+          "$ref": "spectral-features.v0.1.schema.json"
+        }
+      }
+    }
+  }
+}
