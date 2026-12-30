@@ -10,8 +10,8 @@ Status: early research and product architecture hub.
 
 Implemented elsewhere:
 
-- [`soc-mesh`](https://github.com/InvariantDynamics/soc-mesh) contains the first deterministic Structural Spectrography implementation for security structural features, including DFT/STFT, controls, deterministic corpus generation, and the `soc-mesh spectrography identity-compromise` artifact CLI.
-- [`horizon-sensor-package`](https://github.com/InvariantDynamics/horizon-sensor-package) contains edge sensors and observer-station concepts that can feed structural observations into future spectrography surfaces.
+- `soc-mesh` (private companion repository) contains the first deterministic Structural Spectrography implementation for security structural features, including DFT/STFT, controls, deterministic corpus generation, and the `soc-mesh spectrography identity-compromise` artifact CLI.
+- `horizon-sensor-package` (private companion repository) contains edge sensors and observer-station concepts that can feed structural observations into future spectrography surfaces.
 - [`neural-geometry`](https://github.com/InvariantDynamics/neural-geometry-mitnc) contains adjacent observer-frame fidelity, structural neural observability, and Horizon Geometry Lab research architecture.
 
 This repo currently contains the foundational paper:
@@ -72,19 +72,18 @@ NotebookLM source pack:
 
 | Repo | Role |
 | --- | --- |
-| [`soc-mesh`](https://github.com/InvariantDynamics/soc-mesh) | First security spectrography implementation and artifact CLI. |
-| [`horizon-sensor-package`](https://github.com/InvariantDynamics/horizon-sensor-package) | Sensor plane, observer stations, structural observations, edge topology signals. |
+| `soc-mesh` *(private)* | First security spectrography implementation and artifact CLI. |
+| `horizon-sensor-package` *(private)* | Sensor plane, observer stations, structural observations, edge topology signals. |
 | [`neural-geometry`](https://github.com/InvariantDynamics/neural-geometry-mitnc) | Observer-frame fidelity and structural neural observability research. |
 | [`structural-observability`](https://github.com/InvariantDynamics/structural-observability-mitnc) | Earlier structural observability theory, decision geometry, experiments, and historiography. |
-| [`distributed-knowledge-mesh`](https://github.com/InvariantDynamics/distributed-knowledge-mesh) | Mesh intelligence, topology, surrogate-state, and knowledge substrate patterns. |
-| [`typed-world-platfrom`](https://github.com/InvariantDynamics/typed-world-platfrom) | TypedWorld platform concepts and product workflow surfaces. |
-| [`typedworld.ai`](https://github.com/InvariantDynamics/typedworld.ai) | External TypedWorld narrative and site language. |
-| [`interferometric-systems-intelligence`](https://github.com/InvariantDynamics/interferometric-systems-intelligence) | Interferometric structural observability and calibration-first product lineage. |
-| [`crypto-dssm`](https://github.com/InvariantDynamics/crypto-dssm) | Domain-specific DSSM patterns and cryptographic/market structural surfaces. |
-| [`health-dssm`](https://github.com/InvariantDynamics/health-dssm) | Domain-specific DSSM patterns and healthcare structural surfaces. |
-| [`quantum-horizon`](https://github.com/InvariantDynamics/quantum-horizon) | Quantum observability product surface. |
-| [`quantum-orchestrator`](https://github.com/InvariantDynamics/quantum-orchestrator) | Quantum workflow orchestration patterns. |
-| [`product-planning`](https://github.com/InvariantDynamics/product-planning) | Portfolio planning and roadmap coordination. |
+| `distributed-knowledge-mesh` *(private)* | Mesh intelligence, topology, surrogate-state, and knowledge substrate patterns. |
+| `typed-world-platform` *(private)* | TypedWorld platform concepts and product workflow surfaces. |
+| `typedworld.ai` *(private)* | External TypedWorld narrative and site language. |
+| `interferometric-systems-intelligence` *(private)* | Interferometric structural observability and calibration-first product lineage. |
+| `crypto-dssm` *(private)* | Domain-specific DSSM patterns and cryptographic/market structural surfaces. |
+| `health-dssm` *(private)* | Domain-specific DSSM patterns and healthcare structural surfaces. |
+| `quantum-horizon` *(private)* | Quantum observability product surface. |
+| `quantum-orchestrator` *(private)* | Quantum workflow orchestration patterns. |
 
 See [`docs/integration-map.md`](docs/integration-map.md) for the full integration map.
 
